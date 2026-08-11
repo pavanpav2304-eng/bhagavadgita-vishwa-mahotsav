@@ -1,26 +1,447 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --midnight: #07111f;
+  --deep-indigo: #0d1830;
+  --navy: #101d35;
+
+  --gold: #c9a24a;
+  --gold-light: #e5c76b;
+  --gold-soft: #f0d99a;
+
+  --ivory: #f7f1e3;
+  --ivory-muted: #d9d0bd;
+
+  --saffron: #d97732;
+
+  --text-primary: #f7f1e3;
+  --text-secondary: #bdb5a5;
+
+  --border-gold: rgba(201, 162, 74, 0.28);
+  --gold-glow: rgba(201, 162, 74, 0.18);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  background: var(--midnight);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(201, 162, 74, 0.10),
+      transparent 35%
+    ),
+    var(--midnight);
+
+  color: var(--text-primary);
+
+  font-family: var(--font-manrope), sans-serif;
+
+  overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* --------------------------------
+   Selection
+-------------------------------- */
+
+::selection {
+  background: var(--gold);
+  color: var(--midnight);
+}
+
+/* --------------------------------
+   Scrollbar
+-------------------------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--midnight);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--gold-light),
+    var(--gold)
+  );
+
+  border-radius: 999px;
+}
+
+/* --------------------------------
+   Links
+-------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --------------------------------
+   Buttons
+-------------------------------- */
+
+button {
+  font: inherit;
+}
+
+/* --------------------------------
+   Premium utility classes
+-------------------------------- */
+
+.text-gold {
+  color: var(--gold-light);
+}
+
+.text-ivory {
+  color: var(--ivory);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.gold-line {
+  width: 72px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+}
+
+/* --------------------------------
+   Gold glow
+-------------------------------- */
+
+.gold-glow {
+  box-shadow:
+    0 0 30px rgba(201, 162, 74, 0.12),
+    0 0 80px rgba(201, 162, 74, 0.06);
+}
+
+/* --------------------------------
+   Glass surface
+-------------------------------- */
+
+.glass {
+  background: rgba(7, 17, 31, 0.62);
+
+  border: 1px solid var(--border-gold);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* --------------------------------
+   Sacred atmosphere
+-------------------------------- */
+
+.sacred-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(229, 199, 107, 0.12) 0%,
+      rgba(201, 162, 74, 0.06) 35%,
+      transparent 70%
+    );
+
+  pointer-events: none;
+
+  filter: blur(10px);
+}
+
+/* --------------------------------
+   Gold dust
+-------------------------------- */
+
+.gold-dust {
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(229, 199, 107, 0.45) 1px,
+      transparent 1px
+    );
+
+  background-size: 38px 38px;
+
+  opacity: 0.08;
+
+  pointer-events: none;
+}
+
+/* --------------------------------
+   Mandala atmosphere
+-------------------------------- */
+
+.mandala {
+  position: absolute;
+
+  width: 620px;
+  height: 620px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(201, 162, 74, 0.12);
+
+  box-shadow:
+    0 0 0 35px rgba(201, 162, 74, 0.025),
+    0 0 0 70px rgba(201, 162, 74, 0.02),
+    0 0 0 105px rgba(201, 162, 74, 0.015);
+
+  pointer-events: none;
+}
+
+/* --------------------------------
+   Premium button
+-------------------------------- */
+
+.premium-button {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 52px;
+
+  padding: 0 28px;
+
+  border: 1px solid var(--gold);
+
+  background: linear-gradient(
+    135deg,
+    #d8b65b,
+    #b88c32
+  );
+
+  color: #07111f;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+
+  overflow: hidden;
+}
+
+.premium-button::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-120%);
+
+  transition: transform 0.7s ease;
+}
+
+.premium-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 35px rgba(201, 162, 74, 0.22);
+}
+
+.premium-button:hover::before {
+  transform: translateX(120%);
+}
+
+/* --------------------------------
+   Secondary button
+-------------------------------- */
+
+.premium-button-outline {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 52px;
+
+  padding: 0 28px;
+
+  border: 1px solid rgba(229, 199, 107, 0.45);
+
+  background: rgba(7, 17, 31, 0.35);
+
+  color: var(--ivory);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    border-color 0.4s ease,
+    background 0.4s ease,
+    transform 0.4s ease;
+}
+
+.premium-button-outline:hover {
+  border-color: var(--gold-light);
+
+  background: rgba(201, 162, 74, 0.08);
+
+  transform: translateY(-3px);
+}
+
+/* --------------------------------
+   Section label
+-------------------------------- */
+
+.section-label {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  color: var(--gold-light);
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.28em;
+
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+
+  width: 32px;
+  height: 1px;
+
+  background: var(--gold);
+}
+
+/* --------------------------------
+   Cursor interaction
+-------------------------------- */
+
+.cursor-glow {
+  position: fixed;
+
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+
+  background: rgba(229, 199, 107, 0.75);
+
+  box-shadow:
+    0 0 18px rgba(229, 199, 107, 0.45),
+    0 0 45px rgba(201, 162, 74, 0.18);
+
+  pointer-events: none;
+
+  z-index: 9999;
+
+  transform: translate(-50%, -50%);
+
+  mix-blend-mode: screen;
+}
+
+/* --------------------------------
+   Mobile
+-------------------------------- */
+
+@media (max-width: 768px) {
+  .mandala {
+    width: 360px;
+    height: 360px;
+  }
+
+  .sacred-glow {
+    width: 320px;
+    height: 320px;
+  }
+
+  .premium-button,
+  .premium-button-outline {
+    min-height: 48px;
+    padding: 0 20px;
+
+    font-size: 10px;
+  }
+}
+
+/* --------------------------------
+   Reduced motion accessibility
+-------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}/* --------------------------------
+   Premium Typography
+-------------------------------- */
+
+.font-display {
+  font-family: var(--font-cormorant), serif;
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel), serif;
+}
+
+.font-body {
+  font-family: var(--font-manrope), sans-serif;
 }
